@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0b1020" />
+  <title>Pass Creator · Boarding Pass Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js" defer></script>
+  <script type="module" src="admin.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html"><span class="brand-mark"></span> Boarding Pass Studio</a>
+    <nav class="nav-links">
+      <a class="button secondary small" href="scanner.html">Scanner</a>
+      <a class="button secondary small" href="index.html">Home</a>
+    </nav>
+  </header>
+
+  <main class="app-shell">
+    <div class="page-heading">
+      <div>
+        <h1>Pass creator</h1>
+        <p>Create a route first, then issue one unique boarding pass per seat. The app stores data in this browser and can export it for another scanner device.</p>
+      </div>
+      <div class="toolbar-group">
+        <button class="button secondary" id="exportData">Export data</button>
+        <label class="button secondary" for="importData">Import data</label>
+        <input class="file-input" id="importData" type="file" accept="application/json,.json" />
+      </div>
+    </div>
+
+    <section class="dashboard-grid">
+      <div class="stack">
+        <section class="panel">
+          <div class="panel-header">
+            <div><h2>Create route</h2><p class="panel-subtitle">Configure trip details and seat map.</p></div>
+          </div>
+          <form id="routeForm">
+            <div class="form-grid">
+              <div class="field"><label for="routeCode">Route / flight code</label><input id="routeCode" maxlength="12" required placeholder="BF 204" /></div>
+              <div class="field"><label for="gate">Gate</label><input id="gate" maxlength="10" required placeholder="A12" /></div>
+              <div class="field"><label for="origin">Origin code</label><input id="origin" maxlength="5" required placeholder="SAT" /></div>
+              <div class="field"><label for="destination">Destination code</label><input id="destination" maxlength="5" required placeholder="DCA" /></div>
+              <div class="field"><label for="originName">Origin name</label><input id="originName" maxlength="42" placeholder="San Antonio" /></div>
+              <div class="field"><label for="destinationName">Destination name</label><input id="destinationName" maxlength="42" placeholder="Washington, D.C." /></div>
+              <div class="field"><label for="flightDate">Travel date</label><input id="flightDate" type="date" required /></div>
+              <div class="field"><label for="boardingTime">Boarding time</label><input id="boardingTime" type="time" required /></div>
+              <div class="field"><label for="departureTime">Departure time</label><input id="departureTime" type="time" required /></div>
+              <div class="field"><label for="seatRows">Number of rows</label><input id="seatRows" type="number" min="1" max="99" value="10" required /></div>
+              <div class="field"><label for="seatsPerRow">Seats per row</label><select id="seatsPerRow"><option value="2">2 (A-B)</option><option value="4">4 (A-D)</option><option value="6" selected>6 (A-F)</option><option value="8">8 (A-H)</option></select></div>
+            </div>
+            <div class="form-actions"><button class="button primary" type="submit">Create route</button></div>
+          </form>
+        </section>
+
+        <section class="panel">
+          <div class="panel-header"><div><h2>Routes</h2><p class="panel-subtitle" id="routeCount">0 routes</p></div></div>
+          <div class="route-list" id="routeList"></div>
+        </section>
+      </div>
+
+      <div class="stack">
+        <section class="panel">
+          <div class="panel-header"><div><h2>Issue boarding pass</h2><p class="panel-subtitle">Each seat can only be issued once per route.</p></div></div>
+          <form id="passForm">
+            <div class="form-grid">
+              <div class="field full"><label for="passRoute">Route</label><select id="passRoute" required></select></div>
+              <div class="field"><label for="passengerName">Passenger name</label><input id="passengerName" maxlength="44" required placeholder="Alex Morgan" /></div>
+              <div class="field"><label for="seat">Seat</label><select id="seat" required></select></div>
+            </div>
+            <div class="form-actions"><button class="button primary" id="issueButton" type="submit">Generate boarding pass</button></div>
+          </form>
+        </section>
+
+        <section class="panel">
+          <div class="panel-header">
+            <div><h2>Boarding pass preview</h2><p class="panel-subtitle">The newest or selected pass appears here.</p></div>
+            <button class="button secondary small" id="printPass" disabled>Print pass</button>
+          </div>
+          <div class="pass-preview-wrap" id="passPreview"><div class="empty-state">Create a route and issue a pass to see the preview.</div></div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-header"><div><h2>Issued passes</h2><p class="panel-subtitle" id="passCount">0 passes</p></div></div>
+          <div class="pass-list" id="passList"></div>
+        </section>
+      </div>
+    </section>
+  </main>
+  <div class="toast" id="toast"></div>
+</body>
+</html>

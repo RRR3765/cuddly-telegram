@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0b1020" />
+  <title>Scanner · Boarding Pass Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js" defer></script>
+  <script type="module" src="scanner.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html"><span class="brand-mark"></span> Boarding Pass Studio</a>
+    <nav class="nav-links">
+      <a class="button secondary small" href="admin.html">Pass creator</a>
+      <a class="button secondary small" href="index.html">Home</a>
+    </nav>
+  </header>
+
+  <main class="scanner-layout">
+    <div class="page-heading">
+      <div><h1>Boarding scanner</h1><p>Select the route currently boarding, then scan a QR code. Correct, unused passes turn the scanner green. Wrong, duplicate, or unknown passes turn it red.</p></div>
+      <div class="toolbar-group">
+        <label class="button secondary" for="importData">Import route data</label>
+        <input class="file-input" id="importData" type="file" accept="application/json,.json" />
+      </div>
+    </div>
+
+    <section class="scanner-shell" id="scannerShell">
+      <div class="scanner-top">
+        <div class="field"><label for="scanRoute">Route being scanned</label><select id="scanRoute"></select></div>
+        <button class="button secondary" id="toggleCamera">Start camera</button>
+      </div>
+      <div id="reader"></div>
+      <div class="manual-scan">
+        <input id="manualCode" autocomplete="off" placeholder="Paste a QR payload or enter a barcode token" />
+        <button class="button primary" id="checkCode">Check pass</button>
+      </div>
+      <section class="scan-result" id="scanResult">
+        <div><h2>Ready to scan</h2><p>Choose a route, then start the camera or enter a code manually.</p></div>
+      </section>
+    </section>
+
+    <section class="panel scan-log">
+      <div class="panel-header">
+        <div><h2>Scan log</h2><p class="panel-subtitle">Recent scan attempts on this device.</p></div>
+        <button class="button secondary small" id="clearLog">Clear log</button>
+      </div>
+      <div class="log-list" id="logList"></div>
+    </section>
+  </main>
+  <div class="toast" id="toast"></div>
+</body>
+</html>
